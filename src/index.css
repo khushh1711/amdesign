@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Prevents layout shift and ensures smooth scrolling when navigating */
+    scroll-behavior: smooth;
+    /* Sets the background to our specific studio white */
+    background-color: theme('colors.studio.white');
+    color: theme('colors.studio.black');
+  }
+
+  body {
+    /* Crucial for the premium feel: makes fonts look sharper and thinner */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* We use our custom font setup */
+    font-family: theme('fontFamily.sans');
+    overflow-x: hidden;
+  }
+
+  /* Custom text selection: Black background, white text. Very editorial. */
+  ::selection {
+    background-color: theme('colors.studio.black');
+    color: theme('colors.studio.white');
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera for a cleaner look */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+@layer utilities {
+  /* A custom utility to create the specific glass blur we will need for the scrolled navbar */
+  .glass-nav {
+    @apply bg-studio-white/80 backdrop-blur-md border-b border-studio-gray-light/20;
+  }
+}
+
+/* Hide default cursor ONLY on desktop devices with a real mouse */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
